@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --color-x: #6366f1;
+  --color-x-glow: #818cf8;
+  --color-o: #f43f5e;
+  --color-o-glow: #fb7185;
+  --glass-bg: rgba(15, 10, 40, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: #0a0515;
+  color: white;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(244, 63, 94, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0515 0%, #1a0a2e 50%, #0a0515 100%);
+  animation: meshShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes meshShift {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(15deg);
+  }
+}
+
+.bg-mesh.winner-x {
+  animation: meshWinX 1.5s ease-in-out infinite alternate;
+}
+
+.bg-mesh.winner-o {
+  animation: meshWinO 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes meshWinX {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  100% {
+    filter: hue-rotate(-20deg) brightness(1.2);
+  }
+}
+
+@keyframes meshWinO {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  100% {
+    filter: hue-rotate(20deg) brightness(1.2);
+  }
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+}
+
+.glow-x {
+  filter: drop-shadow(0 0 8px var(--color-x-glow)) drop-shadow(0 0 20px var(--color-x));
+}
+
+.glow-o {
+  filter: drop-shadow(0 0 8px var(--color-o-glow)) drop-shadow(0 0 20px var(--color-o));
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 40px rgba(139, 92, 246, 0.3);
+}
