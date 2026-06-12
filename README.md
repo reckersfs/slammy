@@ -4,21 +4,61 @@ Tic-tac-toe with attitude. A browser-based game featuring an aggressive AI oppon
 
 ## Setup
 
-Requires Node.js 18+ and Yarn 4.
+### Prerequisites
+
+1. **Install Node.js** (version 18 or higher)
+   - Download from https://nodejs.org — pick the "LTS" version
+   - After installing, verify it works by opening a terminal and running:
+     ```bash
+     node --version
+     ```
+     You should see something like `v20.x.x` or higher.
+
+2. **Install Yarn** (the package manager this project uses)
+   ```bash
+   corepack enable
+   ```
+   This activates Yarn since it ships with Node.js. No separate install needed.
+
+### Install Dependencies
+
+Open a terminal, navigate to the project folder, and run:
 
 ```bash
+cd slammy
 yarn install
+```
+
+This downloads all the libraries the app needs. It may take a minute the first time.
+
+### Run the App (Development Mode)
+
+```bash
 yarn dev
 ```
 
-Open `http://localhost:3000` in your browser.
+You'll see output like:
 
-### Build for production
+```
+▲ Next.js 16.x.x (Turbopack)
+- Local: http://localhost:3000
+✓ Ready in 200ms
+```
+
+Open your browser and go to **http://localhost:3000**. The game is now running.
+
+To stop the server, press `Ctrl + C` in the terminal.
+
+### Build for Production
+
+If you want to create an optimized version (for deploying to a real server):
 
 ```bash
 yarn build
 yarn start
 ```
+
+`yarn build` compiles everything into an optimized bundle. `yarn start` serves it on http://localhost:3000.
 
 ## How It Works
 
